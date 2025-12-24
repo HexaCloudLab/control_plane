@@ -9,5 +9,5 @@ import com.hexacloud.control.plane.users.model.UsersModel;
 
 public interface UsersRepository extends JpaRepository<UsersModel, UUID> {
 
-    Optional<UsersModel> getByEmail();
+    Optional<UsersModel> findByEmail(String email);
 }
