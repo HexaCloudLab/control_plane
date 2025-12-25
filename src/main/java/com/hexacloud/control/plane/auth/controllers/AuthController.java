@@ -4,9 +4,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.hexacloud.control.plane.auth.DTOs.DTOLogin;
+import com.hexacloud.control.plane.auth.service.AuthService;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -15,17 +17,20 @@ import org.springframework.web.bind.annotation.RequestParam;
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
+    private final AuthService service;
     
+    AuthController(AuthService service) {
+        this.service = service;
+    }
+
     @PostMapping("/login")
-    public String login(@RequestBody DTOLogin login) {
-        
-        return "";
+    public ResponseEntity<String> login(@RequestBody DTOLogin login) {
+        return ResponseEntity.ok(service.login(login));
     }
 
     @PostMapping("/refresh")
     public String refresh(@RequestBody String entity) {
-        //TODO: process POST request
-        
+
         return entity;
     }
 
