@@ -7,6 +7,7 @@ import com.hexacloud.control.plane.auth.DTOs.DTOLogin;
 import com.hexacloud.control.plane.auth.model.AuthSession;
 import com.hexacloud.control.plane.auth.repository.AuthRepo;
 import com.hexacloud.control.plane.auth.security.JwtService;
+import com.hexacloud.control.plane.exceptions.InvalidCredentialException;
 import com.hexacloud.control.plane.users.model.UsersModel;
 import com.hexacloud.control.plane.users.service.UserService;
 
@@ -31,11 +32,11 @@ public class AuthService {
         UsersModel user = userService.getByEmail(login.getEmail());
 
         if(user == null) {
-            throw new RuntimeException("Invalid credentials");
+            throw new InvalidCredentialException();
         }
 
         if(!passwordEncoder.matches(login.getPassword(), user.getPaswordHash())) {
-            throw new RuntimeException("Invalid credentials");
+            throw new InvalidCredentialException();
         }
 
         // JWT
